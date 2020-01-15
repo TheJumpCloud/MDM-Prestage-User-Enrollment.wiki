@@ -6,7 +6,7 @@ In the MDM DEP Apple PreStage settings configure the MDM to not prompt the user 
 
 - Enrollment User
 
-In the MDM DEP Apple PreStage settings enable the MDM to "Automatically create an administrator account" and specify the `Short name` of the username and the `Full name` of the first and last name of the **Enrollment User** configured in [Step 3](#step-3---configuring-the-jumpcloud-tenant-for-dep-zero-touch). Ensure that the password set for this account is also the same password specified for the **Enrollment User** account configured in [Step 3](#step-3---configuring-the-jumpcloud-tenant-for-dep-zero-touch)
+In the MDM DEP Apple PreStage settings enable the MDM to "Automatically create an administrator account" and specify the `Short name` of the username and the `Full name` of the first and last name of the **Enrollment User** configured in [Step 2](Step-2.md). Ensure that the password set for this account is also the same password specified for the **Enrollment User** account configured in [Step 2](Step-2.md)
 
 Example:
 
