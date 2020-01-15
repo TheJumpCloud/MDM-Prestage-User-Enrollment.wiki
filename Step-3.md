@@ -1,93 +1,274 @@
-# Step 3 - Configuring the JumpCloud Tenant For DEP Zero-Touch
+# Step 3 - Editing the JumpCloud Bootstrap Template script
 
-**Configure JumpCloud Settings**
+Open the [jumpcloud_bootstrap_template.sh file](./jumpcloud_bootstrap_template.sh) in your code editor of choice. [Visual Studio Code](https://code.visualstudio.com/) is one such application JumpCloud uses to edit .sh files. 
 
-![Org Settings](./images/UID_GID_Mgmt.png?raw=true)
-
-To configure a JumpCloud tenant for zero-touch DEP integration you will first need to enable the setting for `Enable UID/GID management for users` in the JumpCloud "Settings"->"General" pane.
-
-Enabling this setting is required to properly configure the **Decryption User**.
-
-The UID if this user is used to create the the **ENCRYPTED_KEY** variable.
-
-**Configure JumpCloud Users**
-
-- Enrollment User
-
-The enrollment user account will have the same displayName and username as the first account pushed down to your system via your MDM.
-
-Create an enrollment user account and set the password for this account to be exactly the same as the settings configured in [Step 9](#Step-9---Configuring-MDM-PreStage-Settings)
+Within the "General Settings" near the top of the  `jumpcloud_bootstrap_template.sh` file, find the input section for org specific variables.
 
 Example:
 
-![Welcome User](./images/Welcome_User.png?raw=true)
+```SH
+################################################################################
+# General Settings - POPULATE THE BELOW VARIABLES                              #
+################################################################################
 
-This account is taken over during DEP enrollment and then disabled on the machine after DEP enrollment completes.
+### Bind user as admin or standard user ###
+# Admin user: admin="true"
+# Standard user: admin="false"
+admin="false"
 
-- Decryption User
+### Minimum password length ###
+minlength=8
 
-The UID of the decryption user account will be used to populate the 'ENCRYPTED_KEY=""' variable in [Step 4](#Step-4---Populating-the-Bootstrap-template-script-variables). Create a JumpCloud account and set a secure password for this account.
+### JumpCloud Connect Key ###
+YOUR_CONNECT_KEY=""
 
-Under this users "User Security Settings and Permissions" check the box for "Enable as Admin/Sudo on all system associations" and "Enforce UID/GID consistency for all systems" and enter in a numerical "Unix UID" and "Unix GID" value over 7 characters.
+### Encrypted API Key ###
+## Use below SCRIPT FUNCTION: EncryptKey to encrypt key
+ENCRYPTED_KEY=""
 
-Take note of the value populated for the "Unix UID" as this will be used in [Step 4](#Step-4---Populating-the-Bootstrap-template-script-variables) to create the 'ENCRYPTED_KEY=""' variable.
+### Username of the JumpCloud user whose UID is used for decryption ###
+DECRYPT_USER=""
+
+### JumpCloud System Group ID For DEP Enrollment ###
+DEP_ENROLLMENT_GROUP_ID=""
+
+### JumpCloud System Group ID For DEP POST Enrollment ###
+DEP_POST_ENROLLMENT_GROUP_ID=""
+
+### DEPNotify Welcome Window Title ###
+WELCOME_TITLE=""
+
+### DEPNotify Welcome Window Text use \n for line breaks ###
+WELCOME_TEXT=""
+
+### Boolean to delete the enrollment user set through MDM ###
+DELETE_ENROLLMENT_USERS=true
+
+### Username of the enrollment user account configured in the MDM.
+### This account will be deleted if the above boolean is set to true.
+ENROLLMENT_USER=""
+
+### NTP server, set to time.apple.com by default, Ensure time is correct ###
+NTP_SERVER="time.apple.com"
+
+### Daemon Variable
+DAEMON="com.jumpcloud.prestage.plist"
+
+### User self identification parameter
+# Update the SELF_ID variable with one of the below options to change the default option (Company Email)
+# Company Email (default): SELF_ID="CE"
+# lastname: SELF_ID="LN"
+# personal email: SELF_ID="PE"
+# NOTE for "personal email" the JumpCloud user field "description" is used
+SELF_ID="CE"
+
+### Include secret id (employee ID) ###
+# Default setting is false
+# Set to true to add "secret word" to user self identification screen
+# This is recommended if "active" JumpCloud users will be enrolled
+# NOTE for "secret word" the JumpCloud user field "employeeID" is used
+# Ex: DELETE_ENROLLMENT_USERS=true
+SELF_SECRET=false
+
+### Password Update Settings ###
+# This setting defines if active users will be forced to update their passwords
+# Pending users will always be required to set a password during enrollment
+# Default setting is false
+# Update the SELF_ID SELF_PASSWD to modify this setting
+# Ex: SELF_PASSWD=true
+SELF_PASSWD=false
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# END General Settings                                                         ~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
+
+#### Variable Definitions
+
+- `admin="false"`
+
+This variable defines how users will be created through the zero-touch workflow. There are two possible values `admin="false"` (default) creates the user as a standard user. `admin="true"` creates users as admin users.
+
+- `minlength=8`
+
+This variable defines the minimum password length that a user can set during enrollment. Set this to match your JumpCloud password complexity settings.
+
+- `YOUR_CONNECT_KEY=""`
+
+Enter the connect key from your JumpCloud tenant. This can be found within the "Systems" tab by clicking the green plus and selecting Windows or Mac.
+
+- `ENCRYPTED_KEY=""`
+
+The `EncryptKey()` function must be used to create the **ENCRYPTED_KEY** variable.
+
+```SH
+function EncryptKey() {
+    # Usage: EncryptKey "API_KEY" "DECRYPT_USER_UID" "ORG_ID"
+    local ENCRYPTION_KEY=${2}${3}
+    local ENCRYPTED_KEY=$(echo "${1}" | openssl enc -e -base64 -A -aes-128-ctr -nopad -nosalt -k ${ENCRYPTION_KEY})
+    echo "Encrypted key: ${ENCRYPTED_KEY}"
+}
+```
+
+Three parameters are used to create this encrypted string.
+
+1. JumpCloud API key
+
+   - Need help finding your JumpCloud API key? See KB:[Obtaining Your API Key](https://support.jumpcloud.com/customer/en/portal/articles/2429680-jumpcloud-apis#configuration)
+
+2. UID of **Decryption User** created in [Step 3](#step-3---configuring-the-jumpcloud-tenant-for-dep-zero-touch)
+
+   - To find the UID of the **Decryption User** expand the "User Security Settings and Permissions" and find this value under "Unix UID"
+
+![UID Image](./images/Decryption_User_UID_Circled.png?raw=true)
+
+3. JumpCloud Organization ID
+
+   - The JumpCloud Organization ID can be found under the "Settings"-> "General" pane in the JumpCloud admin console.
+
+![Organization ID Image](./images/Org_ID_Circled.png?raw=true)
+
+Use the `EncryptKey()` function to generate the **ENCRYPTED_KEY** variable using these three parameters.
+
+Usage: EncryptKey "API_KEY" "DECRYPT_USER_UID" "ORG_ID"
 
 Example:
 
-![Decryption User](./images/IT_Service_UID.png?raw=true)
+```SH
+function EncryptKey() {
+    # Usage: EncryptKey "API_KEY" "DECRYPT_USER_UID" "ORG_ID"
+    local ENCRYPTION_KEY=${2}${3}
+    local ENCRYPTED_KEY=$(echo "${1}" | openssl enc -e -base64 -A -aes-128-ctr -nopad -nosalt -k ${ENCRYPTION_KEY})
+    echo "Encrypted key: ${ENCRYPTED_KEY}"
+}
 
-- Default Admin (Optional)
+EncryptKey c57c341a4a38f132019770f1689bbe7530bdfef3 8675309 59664bf31254e1cc14e82117
 
-This account will be used in this workflow to bind a default admin account to each DEP enrolled system when the system is added to the DEP Post Enrollment System Group. If you already have a default admin account in your JumpCloud tenant you can simply use this account.
+Encrypted key: 43H/pQGRJ5Uut5R3wagbPSS/I2cATai4dUCnqsimkFQ6OvqnFerp9l8=
+```
 
-For this user ensure that the box "Enable as Admin/Sudo on all system associations" under this users "User Security Settings and Permissions" is checked.
+The `DecryptKey()` function can be used to validate that the encryption worked correctly.
 
-Example:
+Usage: DecryptKey "ENCRYPTED_KEY" "DECRYPT_USER_UID" "ORG_ID"
 
-![Default Admin](./images/Default_Admin.png?raw=true)
+ Example:
 
-**Configure JumpCloud Groups**
+```SH
+function DecryptKey() {
+    # Usage: DecryptKey "ENCRYPTED_KEY" "DECRYPT_USER_UID" "ORG_ID"
+    echo "${1}" | openssl enc -d -base64 -aes-128-ctr -nopad -A -nosalt -k "${2}${3}"
+}
 
-- DEP Enrollment User Group
+DecryptKey 43H/pQGRJ5Uut5R3wagbPSS/I2cATai4dUCnqsimkFQ6OvqnFerp9l8= 8675309 59664bf31254e1cc14e82117
 
-Create a JumpCloud User Group named "DEP Enrollment User Group" under the "Users" settings for this group add two users: the **Enrollment User** and the **Decryption User**.
+c57c341a4a38f132019770f1689bbe7530bdfef3
+```
 
-Example:
+- `DECRYPT_USER=""`
 
-![DEP E User Group](./images/DEP_Enrollment_User_Group.png?raw=true)
+Enter the username (case sensitive) of the **Decryption User** created in [Step 3](#step-3---configuring-the-jumpcloud-tenant-for-dep-zero-touch)
 
-- DEP Enrollment System Group
+- `DEP_ENROLLMENT_GROUP_ID=""`
 
-Create a JumpCloud System Group named "DEP Enrollment System Group" under the "User Groups" settings for this group add the group "DEP Enrollment User Group"
+Enter the JumpCloud ID value of the **DEP Enrollment System Group**
 
-Example:
+- `DEP_POST_ENROLLMENT_GROUP_ID=""`
 
-![Dep E System Group](./images/DEP_Enrollment_System_Group_ID.png?raw=true)
+Enter the JumpCloud ID value of the **DEP Post Enrollment System Group**
 
-After creating the group take note of the "DEP  Enrollment System Group" JumpCloud ID value.
+- `WELCOME_TITLE=""`
 
-To find the JumpCloud ID value for a JumpCloud system group navigate to the "GROUPS" section of the JumpCloud admin portal and select the system group to bring up the system group details. Within the URL of the selected command the systemGroupID will be the 24 character string between 'system/' and '/details'. The JumpCloud PowerShell command Get-JCGroup can also be used to find the systemGroupID. The systemGroupID is the 'id' value which will be displayed for each JumpCloud group when Get-JCGroup is called.
+Enter a welcome title that will launch when DEPNotify launches.
 
-Example:
+- `WELCOME_TEXT=""`
 
-![Dep E System Group ID](./images/DEP_Enrollment_System_Group_ID.png?raw=true)
+Enter welcome text that will load when DEPNotify launches.
 
-- DEP Post Enrollment User Group
+Use \n for line breaks.
 
-Create a JumpCloud User Group named "DEP Post Enrollment User Group" under the "Users" settings for this group add one user: **Default Admin**.
+- `DELETE_ENROLLMENT_USERS=true`
 
-![DEP Post Enrollment User Group](./images/DEP_Post_Enroll_User_Group.png?raw=true)
+A Boolean variable that by default is set to true. This variable controls if the `DECRYPT_USER` and `ENROLLMENT_USER` accounts are deleted from the system at the end of the flow. It is recommend to leave this variable set to True to ensure that these users are removed.
 
-- DEP Post Enrollment System Group
+- `ENROLLMENT_USER=""`
 
-Create a JumpCloud System Group named "DEP Post Enrollment System Group" under the "User Groups" settings for this group add the group "DEP Post Enrollment User Group"
+The username of the MDM enrollment user pushed down to the machine.
 
-![DEP Post Enrollment System Group](./images/DEP_Post_Enroll_System_Group.png?raw=true)
+Example of populated variables:
 
-After creating the group take note of the "DEP Post Enrollment System Group" JumpCloud ID value.
+```SH
+################################################################################
+# General Settings - POPULATE THE BELOW VARIABLES                              #
+################################################################################
 
-To find the JumpCloud ID value for a JumpCloud system group navigate to the "GROUPS" section of the JumpCloud admin portal and select the system group to bring up the system group details. Within the URL of the selected command the systemGroupID will be the 24 character string between 'system/' and '/details'. The JumpCloud PowerShell command Get-JCGroup can also be used to find the systemGroupID. The systemGroupID is the 'id' value which will be displayed for each JumpCloud group when Get-JCGroup is called.
+### Bind user as admin or standard user ###
+# Admin user: admin="true"
+# Standard user: admin="false"
+admin="false"
 
-Example:
+### Minimum password length ###
+minlength=8
 
-![DEP Post Enrollment System Group ID](./images/DEP_Post_Enroll_System_Group_ID.png?raw=true)
+### JumpCloud Connect Key ###
+YOUR_CONNECT_KEY="b5a0d92cfe32096feb67e30528a5facd72fb4529"
+
+### Encrypted API Key ###
+## Use below SCRIPT FUNCTION: EncryptKey to encrypt key 503 UID used
+ENCRYPTED_KEY="43H/pQGRJ5Uut5R3wagbPSS/I2cATai4dUCnqsimkFQ6OvqnFerp9l8="
+
+### Username of the JumpCloud user whose UID is used for decryption ###
+DECRYPT_USER="it.service"
+
+### JumpCloud System Group ID For DEP Enrollment ###
+DEP_ENROLLMENT_GROUP_ID="5d0a48cc1f247527b2f92266"
+
+### JumpCloud System Group ID For DEP POST Enrollment ###
+DEP_POST_ENROLLMENT_GROUP_ID="5d0a48fz45886d39c9dba975"
+
+### DEPNotify Welcome Window Title ###
+WELCOME_TITLE="Welcome to Azzipa.\n Where we make backwards pizzas."
+
+### DEPNotify Welcome Window Text use \n for line breaks ###
+WELCOME_TEXT="Sit back and relax as your computer configures itself for you. \n\n After configuration settings download you will be asked to activate your account and set a password!"
+
+### Boolean to delete the enrollment user set through MDM ###
+DELETE_ENROLLMENT_USERS=true
+
+### Username of the enrollment user account configured in the MDM.
+### This account will be deleted if the above boolean is set to true.
+ENROLLMENT_USER="Welcome"
+
+### NTP server, set to time.apple.com by default, Ensure time is correct ###
+NTP_SERVER="time.apple.com"
+
+### Daemon Variable
+DAEMON="com.jumpcloud.prestage.plist"
+
+### User self identification parameter
+# Update the SELF_ID variable with one of the below options to change the default option (Company Email)
+# Company Email (default): SELF_ID="CE"
+# lastname: SELF_ID="LN"
+# personal email: SELF_ID="PE"
+# NOTE for "personal email" the JumpCloud user field "description" is used
+SELF_ID="CE"
+
+### Include secret id (employee ID) ###
+# Default setting is false
+# Set to true to add "secret word" to user self identification screen
+# This is recommended if "active" JumpCloud users will be enrolled
+# NOTE for "secret word" the JumpCloud user field "employeeID" is used
+# Ex: DELETE_ENROLLMENT_USERS=true
+SELF_SECRET=false
+
+### Password Update Settings ###
+# This setting defines if active users will be forced to update their passwords
+# Pending users will always be required to set a password during enrollment
+# Default setting is false
+# Update the SELF_ID SELF_PASSWD to modify this setting
+# Ex: SELF_PASSWD=true
+SELF_PASSWD=false
+
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+# END General Settings                                                         ~
+#~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+```
