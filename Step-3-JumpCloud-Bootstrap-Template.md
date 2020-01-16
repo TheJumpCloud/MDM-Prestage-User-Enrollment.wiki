@@ -150,7 +150,7 @@ Running the code block above would return the following output:
 
 `Encrypted key: 43H/pQGRJ5Uut5R3wagbPSS/I2cATai4dUCnqsimkFQ6OvqnFerp9l8=`
 
-Copy and output string into the **ENCRYPTED_KEY** variable:
+Copy the output string into the **ENCRYPTED_KEY** variable:
 
 The `DecryptKey()` function can be used to validate that the encryption worked correctly.
 

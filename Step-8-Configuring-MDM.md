@@ -1,5 +1,7 @@
 ## Configuring MDM PreStage Settings
 
+The following instructions are specific to SimpleMDM. MDMs that support enrollment profiles should allow the configuration of the following options.
+
 - User Settings
 
 In the MDM DEP Apple PreStage settings configure the MDM to not prompt the user to create an account by setting the value of "Prompt user to create" to **"No Account"**.

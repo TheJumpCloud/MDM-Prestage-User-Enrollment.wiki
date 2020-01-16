@@ -17,7 +17,7 @@ pue_verify.text_PUE.script = "../jumpcloud_bootstrap_template.sh"
 postinstall_verify.text_POST.script = "../postinstall.sh"
 ```
 
-If this repository is cloned with GitHub, simply open a terminal window, cd into the `"support/zero-touch/prestage_user_enrollment/automation scripts"` directory and run:
+If this repository is cloned with GitHub, open a terminal window, cd into the `"support/zero-touch/prestage_user_enrollment/automation scripts"` directory and run:
 
 ```bash
 python3 test_runner.py

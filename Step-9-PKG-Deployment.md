@@ -1,5 +1,7 @@
 ## Configuring the PKG for MDM deployment
 
+The following instructions are specific to SimpleMDM. MDMs that support enrollment profiles with package payloads should allow the configuration of the following options.
+
 - Uploading PKG
 
 Upload the PKG to the MDM
