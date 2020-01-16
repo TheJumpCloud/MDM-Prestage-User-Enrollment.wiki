@@ -1,4 +1,4 @@
-## Step 8 - Configuring MDM PreStage Settings
+## Configuring MDM PreStage Settings
 
 - User Settings
 

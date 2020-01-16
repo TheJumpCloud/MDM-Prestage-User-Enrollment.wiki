@@ -1,4 +1,4 @@
-## Step 10 - Creating a Privacy Preference Policy
+## Creating a Privacy Preference Policy
 
 Create the below "Privacy Preference" profile. This will allow the osascript to run which prompts users to input a secure password. Or download the [JAMF profile](../blob/master/tcc-bash.mobileconfig) if deploying over JAMF Pro.
 

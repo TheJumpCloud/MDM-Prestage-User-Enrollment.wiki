@@ -1,4 +1,4 @@
-## Step 6 - Create the postinstall script
+## Create the postinstall script
 
 In the [postinstall](../blob/master/postinstall.sh) script add in the following payload. The LaunchDaemon must be moved to a system's /Library/LaunchDaemons/ directory in the postinstall script.
 

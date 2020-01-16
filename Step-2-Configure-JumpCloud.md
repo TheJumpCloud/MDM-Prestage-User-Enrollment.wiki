@@ -1,4 +1,4 @@
-## Step 2 - Configuring the JumpCloud Tenant For DEP Zero-Touch
+## Configuring the JumpCloud Tenant For DEP Zero-Touch
 
 **Configure JumpCloud Settings**
 

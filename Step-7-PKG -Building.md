@@ -1,4 +1,4 @@
-## Step 7 - Create a PKG
+## Create a PKG
 
 The following steps are used to create and sign the deployment .pkg file. The files referenced above will be added to the package project. In the example below the .pkg file is built with [WhiteBox Packages](http://s.sudre.free.fr/Software/Packages/about.html).
 
