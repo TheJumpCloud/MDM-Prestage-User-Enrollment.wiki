@@ -16,7 +16,7 @@ The UID of this user is used to create the the **ENCRYPTED_KEY** variable.
 
 The enrollment user account will have the same displayName and username as the first account pushed down to your system via your MDM.
 
-Create an enrollment user account with a password. The username and password for this account are used again in [Step 8](Step-8-Configuring-MDM.md) when configuring the MDM account settings.
+Create an enrollment user account with a password. The username and password for this account are used again in [Step 8](Step-8-Configuring-MDM) when configuring the MDM account settings.
 
 Example:
 
@@ -26,11 +26,11 @@ This account is taken over during DEP enrollment and then disabled on the machin
 
 - Decryption User
 
-The UID of the decryption user account will be used to populate the 'ENCRYPTED_KEY=""' variable in [Step 3](Step-3-JumpCloud-Bootstrap-Template.md). Create a JumpCloud account and set a secure password for this account.
+The UID of the decryption user account will be used to populate the 'ENCRYPTED_KEY=""' variable in [Step 3](Step-3-JumpCloud-Bootstrap-Template). Create a JumpCloud account and set a secure password for this account.
 
 Under this users "User Security Settings and Permissions" check the box for "Enable as Admin/Sudo on all system associations" and "Enforce UID/GID consistency for all systems" and enter in a numerical "Unix UID" and "Unix GID" value over 7 characters.
 
-Take note of the value populated for the "Unix UID" as this will be used in [Step 3](Step-3-JumpCloud-Bootstrap-Template.md) to create the 'ENCRYPTED_KEY=""' variable.
+Take note of the value populated for the "Unix UID" as this will be used in [Step 3](Step-3-JumpCloud-Bootstrap-Template) to create the 'ENCRYPTED_KEY=""' variable.
 
 Example:
 

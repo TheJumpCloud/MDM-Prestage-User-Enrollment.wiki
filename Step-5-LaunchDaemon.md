@@ -22,7 +22,7 @@ bash-3.2$ plutil -convert xml1 com.jumpcloud.prestage.plist
 bash-3.2$
 ```
 
-Optionally include reporting keys for additional debugging:
+Optionally, include reporting keys for additional debugging:
 
 ```xml
 <key>StandardErrorPath</key>
