@@ -87,11 +87,11 @@ SELF_PASSWD=false
 
 - `admin="false"`
 
-This variable defines how users will be created through the zero-touch workflow. There are two possible values `admin="false"` (default) creates the user as a standard user. `admin="true"` creates users as admin users.
+This variable defines how users will be created through the zero-touch workflow. There are two possible values `admin="false"` (default) creates the user as a standard user. `admin="true"` creates users as admin users. This variable is a string as it is passed into a curl request as such during enrollment.
 
 - `minlength=8`
 
-This variable defines the minimum password length that a user can set during enrollment. Set this to match your JumpCloud password complexity settings.
+This variable defines the minimum password length that a user can set during enrollment. Set this to match your [JumpCloud password complexity settings](https://support.jumpcloud.com/support/s/article/security-settings1).
 
 - `YOUR_CONNECT_KEY=""`
 
@@ -99,16 +99,20 @@ Enter the connect key from your JumpCloud tenant. This can be found within the "
 
 - `ENCRYPTED_KEY=""`
 
-The `EncryptKey()` function must be used to create the **ENCRYPTED_KEY** variable.
+The `EncryptKey()` function must be used to create the **ENCRYPTED_KEY** variable. Copy and run the function EncryptKey() in a new bash file to generate the **ENCRYPTED_KEY** variable like the example below:
 
 ```SH
+#!/bin/bash
 function EncryptKey() {
     # Usage: EncryptKey "API_KEY" "DECRYPT_USER_UID" "ORG_ID"
     local ENCRYPTION_KEY=${2}${3}
     local ENCRYPTED_KEY=$(echo "${1}" | openssl enc -e -base64 -A -aes-128-ctr -nopad -nosalt -k ${ENCRYPTION_KEY})
     echo "Encrypted key: ${ENCRYPTED_KEY}"
 }
+EncryptKey "28e17535ab0gf42383893hsk3jaklj7bd50ffe0b654" "867530900" "4b843k89000000000aaeea893a"
 ```
+
+Running the code above should return the encrypted key to copy into the **ENCRYPTED_KEY** variable.
 
 Three parameters are used to create this encrypted string.
 
