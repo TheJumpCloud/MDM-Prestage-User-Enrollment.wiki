@@ -1,4 +1,4 @@
-# Step 3 - Editing the JumpCloud Bootstrap Template script
+## Step 3 - Editing the JumpCloud Bootstrap Template script
 
 Open the [jumpcloud_bootstrap_template.sh file](./jumpcloud_bootstrap_template.sh) in your code editor of choice. [Visual Studio Code](https://code.visualstudio.com/) is one such application JumpCloud uses to edit .sh files. 
 
@@ -116,7 +116,7 @@ Three parameters are used to create this encrypted string.
 
    - Need help finding your JumpCloud API key? See KB:[Obtaining Your API Key](https://support.jumpcloud.com/customer/en/portal/articles/2429680-jumpcloud-apis#configuration)
 
-2. UID of **Decryption User** created in [Step 2](Step-2.md)
+2. UID of **Decryption User** created in [Step 2](Step-2-Configure-JumpCloud.md))
 
    - To find the UID of the **Decryption User** expand the "User Security Settings and Permissions" and find this value under "Unix UID"
 
@@ -166,7 +166,7 @@ c57c341a4a38f132019770f1689bbe7530bdfef3
 
 - `DECRYPT_USER=""`
 
-Enter the username (case sensitive) of the **Decryption User** created in [Step 2](Step-2.md)
+Enter the username (case sensitive) of the **Decryption User** created in [Step 2](Step-2-Configure-JumpCloud.md)
 
 - `DEP_ENROLLMENT_GROUP_ID=""`
 

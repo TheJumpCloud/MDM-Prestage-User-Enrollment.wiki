@@ -1,4 +1,4 @@
-# Step 1 - Gather Prerequisites
+## Step 1 - Gather Prerequisites
 
 It is recommended to clone this repository using GitHub Desktop or a similar git repository manager. Updates to this project can be selectively applied to your code base.
 
@@ -10,6 +10,6 @@ Install [WhiteBox Packages](http://s.sudre.free.fr/Software/Packages/about.html)
 
 ## Clone or download this project
 
-If using [GitHub Desktop](https://desktop.github.com/), simply clone the entire [support repository](https://github.com/TheJumpCloud/support/tree/master/) to GitHub Desktop.
+If using [GitHub Desktop](https://desktop.github.com/), simply clone this [project repository](https://github.com/TheJumpCloud/support/tree/master/) to GitHub Desktop.
 
 Alternatively, Download the contents of FIXME: [this project directory](https://github.com/TheJumpCloud/support/tree/master/zero-touch/prestage_user_enrollment).

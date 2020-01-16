@@ -1,4 +1,4 @@
-## Prerequisites
+## Requirements and Definitions
 
 The following items are required to setup the MDM-Prestage-User-Enrollment workflow.
 
@@ -34,7 +34,7 @@ The JumpCloud Bootstrap configuration script configured in this guide must be pa
 
 ## Component Definitions
 
-Each term below is used commonly throughout the configuration guide. Refer to these definitions if the a configuration step is unclear.
+The following terms are commonly used throughout the configuration guide. Refer to these definitions if a configuration step is unclear.
 
 **DEP:** The Apple Automated Enrollment program, formally and most commonly known as the Apple Device Enrollment Program.
 
@@ -42,7 +42,7 @@ Each term below is used commonly throughout the configuration guide. Refer to th
 
 **jumpcloud_bootstrap_template.sh:** The template .sh file that contains the logic for the zero-touch workflow. This file has variables that must be populated with org specific settings and has fields to populate with a user configuration module. This .sh file is converted to a PKG and is the payload which is run which drives the zero-touch workflow.
 
-**LaunchDaemon:** A LaunchDaemon will be created to drive the completion of the jumpcloud_bootstrap_template.sh script. LaunchDaemons are processes which run as root and are invoked at system startup.
+**LaunchDaemon:** A LaunchDaemon will be created to drive the completion of the [jumpcloud_bootstrap_template.sh](https://github.com/TheJumpCloud/MDM-Prestage-User-Enrollment/blob/master/jumpcloud_bootstrap_template.sh) script. LaunchDaemons are processes which run as root and are invoked at system startup.
 
 **Enrollment User:** The admin account pushed down via the MDM. Logging into this account is the first step in kicking off the zero-touch workflow. This account gets taken over and then inactivated on the system in the zero-touch workflow. Logging in with an Enrollment User is required to install the JumpCloud service account which manages SecureTokens and FileVault enabled users.
 
@@ -66,7 +66,7 @@ Each term below is used commonly throughout the configuration guide. Refer to th
 
 **JumpCloud Agent:** The JumpCloud Agent gets installed after the Enrollment User signs in. This agent is what manages local accounts on macOS machines and creates the JumpCloud Service Account.
 
-**JumpCloud API:** The JumpCloud API is used in the **jumpcloud_bootstrap_template.sh** to drive the zero-touch workflow. MTP administrator accounts have admin access to all organizations within a given MTP portal. Administrators of a [JumpCloud Multi-Tenant Portal MTP](https://support.jumpcloud.com/support/s/article/using-the-jumpcloud-multi-tenant-portal) must configure a [single tenant administrator account](https://support.jumpcloud.com/support/s/article/managing-jumpcloud-administrator-accounts1-2019-08-21-10-36-47) for each organization they intend to implement this workflow with. An unique, single tenant organization administrator's, API key must be used when configuring this workflow to make it specific to an org. MTP admins **should not** use their MTP admin API key to configure this workflow. MTP admins should follow the API key instructions under [Variable Definitions](#variable-definitions).
+**JumpCloud API:** The JumpCloud API is used in the **jumpcloud_bootstrap_template.sh** to drive the zero-touch workflow. MTP administrator accounts have admin access to all organizations within a given MTP portal. Administrators of a [JumpCloud Multi-Tenant Portal MTP](https://support.jumpcloud.com/support/s/article/using-the-jumpcloud-multi-tenant-portal) must configure a [single tenant administrator account](https://support.jumpcloud.com/support/s/article/managing-jumpcloud-administrator-accounts1-2019-08-21-10-36-47) for each organization they intend to implement this workflow with. An unique, single tenant organization administrator's, API key must be used when configuring this workflow to make it specific to an org. MTP admins **should not** use their MTP admin API key to configure this workflow. MTP admins should follow the API key instructions under [Variable Definitions](Step-3#Variable-Definitions) on Step 3.
 
 **Password Configuration Window:** A osascript that presents users with an input box to set a secure password with regex validation. A Privacy Preferences MDM Profile must be created to suppress the security pop-up.
 

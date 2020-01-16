@@ -1,4 +1,4 @@
-# Step 9 - Configuring the PKG for MDM deployment
+## Step 9 - Configuring the PKG for MDM deployment
 
 - Uploading PKG
 

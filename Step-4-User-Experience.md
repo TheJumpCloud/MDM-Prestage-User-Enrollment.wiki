@@ -1,4 +1,4 @@
-# Step 4 - Selecting a User Experience
+## Step 4 - Selecting a User Experience
 
 Configure the user experience that users will use to self identify their accounts during enrollment by setting the three variables at the end of the "General Settings" code block.
 

@@ -5,7 +5,7 @@
 
 ### Configuration Steps
 
-* [Step 1 - Clone project](Step-1)
+* [Step 1 - Download project](Step-1)
 * [Step 2 - Configure JumpCloud](Step-2)
 * [Step 3 - Update Variables](Step-3)
 * [Step 4 - Select a User Experience](Step-4)
