@@ -21,7 +21,7 @@ An Apple Developer Account is required to sign the macOS package created in this
 - Need a Apple Developer Account? [Click here to sign up.](https://developer.apple.com/programs/)
 - A "Developer ID Installer" Certificate is required to sign packages. The Developer ID installer must be imported into Keychain Access to sign packages.
 
-### [WhiteBox Packages](http://s.sudre.free.fr/Software/Packages/about.html) or an alternative macOS PKG building tool or application
+### [WhiteBox Packages](http://s.sudre.free.fr/Software/Packages/about.html) or an alternative macOS packaging tool
 
 The JumpCloud Bootstrap configuration script configured in this guide must be packaged **and** signed using an Apple Developer ID.
 

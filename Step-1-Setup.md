@@ -4,7 +4,7 @@ It is recommended to clone this repository using GitHub Desktop or a similar git
 
 ## Install a packaging tool
 
-Documentation and example images in this repository are written in the context of [WhiteBox Packages](http://s.sudre.free.fr/Software/Packages/about.html). Other packaging tools may be employed if preferred.
+Documentation and example images in this repository are written in the context of [WhiteBox Packages](http://s.sudre.free.fr/Software/Packages/about.html) and [SimpleMDM](https://simplemdm.com/). Other packaging tools and MDMs can be used to achieve the same effect.
 
 Install [WhiteBox Packages](http://s.sudre.free.fr/Software/Packages/about.html).
 
