@@ -99,20 +99,16 @@ Enter the connect key from your JumpCloud tenant. This can be found within the "
 
 - `ENCRYPTED_KEY=""`
 
-The `EncryptKey()` function must be used to create the **ENCRYPTED_KEY** variable. Copy and run the function EncryptKey() in a new bash file to generate the **ENCRYPTED_KEY** variable like the example below:
+The `EncryptKey()` function must be used to create the **ENCRYPTED_KEY** variable.
 
 ```SH
-#!/bin/bash
 function EncryptKey() {
     # Usage: EncryptKey "API_KEY" "DECRYPT_USER_UID" "ORG_ID"
     local ENCRYPTION_KEY=${2}${3}
     local ENCRYPTED_KEY=$(echo "${1}" | openssl enc -e -base64 -A -aes-128-ctr -nopad -nosalt -k ${ENCRYPTION_KEY})
     echo "Encrypted key: ${ENCRYPTED_KEY}"
 }
-EncryptKey "28e17535ab0gf42383893hsk3jaklj7bd50ffe0b654" "867530900" "4b843k89000000000aaeea893a"
 ```
-
-Running the code above should return the encrypted key to copy into the **ENCRYPTED_KEY** variable.
 
 Three parameters are used to create this encrypted string.
 
@@ -139,6 +135,7 @@ Usage: EncryptKey "API_KEY" "DECRYPT_USER_UID" "ORG_ID"
 Example:
 
 ```SH
+#!/bin/bash
 function EncryptKey() {
     # Usage: EncryptKey "API_KEY" "DECRYPT_USER_UID" "ORG_ID"
     local ENCRYPTION_KEY=${2}${3}
@@ -147,9 +144,13 @@ function EncryptKey() {
 }
 
 EncryptKey c57c341a4a38f132019770f1689bbe7530bdfef3 8675309 59664bf31254e1cc14e82117
-
-Encrypted key: 43H/pQGRJ5Uut5R3wagbPSS/I2cATai4dUCnqsimkFQ6OvqnFerp9l8=
 ```
+
+Running the code block above would return the following output:
+
+`Encrypted key: 43H/pQGRJ5Uut5R3wagbPSS/I2cATai4dUCnqsimkFQ6OvqnFerp9l8=`
+
+Copy and output string into the **ENCRYPTED_KEY** variable:
 
 The `DecryptKey()` function can be used to validate that the encryption worked correctly.
 
@@ -198,7 +199,7 @@ A Boolean variable that by default is set to true. This variable controls if the
 
 The username of the MDM enrollment user pushed down to the machine.
 
-Example of populated variables:
+Examples of populated variables are listed below:
 
 ```SH
 ################################################################################
