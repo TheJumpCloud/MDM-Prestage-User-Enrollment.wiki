@@ -10,6 +10,4 @@ Install [WhiteBox Packages](http://s.sudre.free.fr/Software/Packages/about.html)
 
 ## Clone or download this project
 
-If using [GitHub Desktop](https://desktop.github.com/), simply clone this [project repository](https://github.com/TheJumpCloud/support/tree/master/) to GitHub Desktop.
-
-Alternatively, Download the contents of FIXME: [this project directory](https://github.com/TheJumpCloud/support/tree/master/zero-touch/prestage_user_enrollment).
+If using [GitHub Desktop](https://desktop.github.com/), simply clone this [project repository](https://github.com/TheJumpCloud/MDM-Prestage-User-Enrollment) to GitHub Desktop. Alternatively, Download the contents of the repository as a .zip.
