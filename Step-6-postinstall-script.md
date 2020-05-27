@@ -5,9 +5,6 @@ Use the [postinstall](../blob/master/postinstall.sh) script or create a new post
 ```sh
 #!/bin/sh
 
-# set the LaunchDaemon variable with the name of the LaunchDaemon
-DAEMON="com.jumpcloud.prestage.plist"
-
 # Enter the ENROLLMENT_USER within the '' of ENROLLMENT_USER=''
 ENROLLMENT_USER=''
 
@@ -18,19 +15,16 @@ cat <<-EOF >/var/run/JumpCloud-SecureToken-Creds.txt
 $ENROLLMENT_USER;$ENROLLMENT_USER_PASSWORD
 EOF
 
-# Move LaunchDaemon to /Library/LaunchDaemons/
-if [[ ! -f "/Library/LaunchDaemons/${daemon}" ]]; then
-  mv "/var/tmp/${daemon}" "/Library/LaunchDaemons/"
-fi
-
 # Set Permissions
+# Install script should be placed in /var/tmp if we want to account for restarts
+# files in private/tmp will be deleted by macOS
 chmod 744 /var/tmp/jumpcloud_bootstrap_template.sh
 chown root:wheel /var/tmp/jumpcloud_bootstrap_template.sh
-chmod 644 "/Library/LaunchDaemons/${daemon}"
-chown root:wheel "/Library/LaunchDaemons/${daemon}"
+chmod 644 /Library/LaunchDaemons/com.jumpcloud.prestage.plist
+chown root:wheel /Library/LaunchDaemons/com.jumpcloud.prestage.plist
 
 # load the LaunchDaemon
-launchctl load -w "/Library/LaunchDaemons/${daemon}"
+launchctl load -w /Library/LaunchDaemons/com.jumpcloud.prestage.plist
 
 ```
 
@@ -40,9 +34,6 @@ Example:
 
 ```sh
 #!/bin/sh
-
-# set the LaunchDaemon variable with the name of the LaunchDaemon
-DAEMON="com.jumpcloud.prestage.plist"
 
 # Enter the ENROLLMENT_USER within the '' of ENROLLMENT_USER=''
 ENROLLMENT_USER='Welcome'
@@ -54,19 +45,16 @@ cat <<-EOF >/var/run/JumpCloud-SecureToken-Creds.txt
 $ENROLLMENT_USER;$ENROLLMENT_USER_PASSWORD
 EOF
 
-# Move LaunchDaemon
-if [[ ! -f "/Library/LaunchDaemons/${daemon}" ]]; then
-  mv "/var/tmp/${daemon}" "/Library/LaunchDaemons/"
-fi
-
 # Set Permissions
+# Install script should be placed in /var/tmp if we want to account for restarts
+# files in private/tmp will be deleted by macOS
 chmod 744 /var/tmp/jumpcloud_bootstrap_template.sh
 chown root:wheel /var/tmp/jumpcloud_bootstrap_template.sh
-chmod 644 "/Library/LaunchDaemons/${daemon}"
-chown root:wheel "/Library/LaunchDaemons/${daemon}"
+chmod 644 /Library/LaunchDaemons/com.jumpcloud.prestage.plist
+chown root:wheel /Library/LaunchDaemons/com.jumpcloud.prestage.plist
 
 # load the LaunchDaemon
-launchctl load -w "/Library/LaunchDaemons/${daemon}"
+launchctl load -w /Library/LaunchDaemons/com.jumpcloud.prestage.plist
 
 ```
 
