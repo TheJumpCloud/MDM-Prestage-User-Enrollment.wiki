@@ -128,7 +128,7 @@ Three parameters are used to create this encrypted string.
 
 ![Organization ID Image](./images/Org_ID_Circled.png?raw=true)
 
-Use the `EncryptKey()` function to generate the **ENCRYPTED_KEY** variable using these three parameters.
+Use the `EncryptKey()` function to generate the **ENCRYPTED_KEY** variable using these three parameters. The default version of openssl located at /usr/bin/openssl must be used to generate the encryption key. This is the same version of openssl that brand new macOS systems as of 10.15.5 are currently shipped with.
 
 Usage: EncryptKey "API_KEY" "DECRYPT_USER_UID" "ORG_ID"
 
@@ -139,7 +139,7 @@ Example:
 function EncryptKey() {
     # Usage: EncryptKey "API_KEY" "DECRYPT_USER_UID" "ORG_ID"
     local ENCRYPTION_KEY=${2}${3}
-    local ENCRYPTED_KEY=$(echo "${1}" | openssl enc -e -base64 -A -aes-128-ctr -nopad -nosalt -k ${ENCRYPTION_KEY})
+    local ENCRYPTED_KEY=$(echo "${1}" | /usr/bin/openssl enc -e -base64 -A -aes-128-ctr -nopad -nosalt -k ${ENCRYPTION_KEY})
     echo "Encrypted key: ${ENCRYPTED_KEY}"
 }
 
@@ -161,7 +161,7 @@ Usage: DecryptKey "ENCRYPTED_KEY" "DECRYPT_USER_UID" "ORG_ID"
 ```SH
 function DecryptKey() {
     # Usage: DecryptKey "ENCRYPTED_KEY" "DECRYPT_USER_UID" "ORG_ID"
-    echo "${1}" | openssl enc -d -base64 -aes-128-ctr -nopad -A -nosalt -k "${2}${3}"
+    echo "${1}" | /usr/bin/openssl enc -d -base64 -aes-128-ctr -nopad -A -nosalt -k "${2}${3}"
 }
 
 DecryptKey 43H/pQGRJ5Uut5R3wagbPSS/I2cATai4dUCnqsimkFQ6OvqnFerp9l8= 8675309 59664bf31254e1cc14e82117
