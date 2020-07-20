@@ -99,7 +99,7 @@ Enter the connect key from your JumpCloud tenant. This can be found within the "
 
 - `ENCRYPTED_KEY=""`
 
-The `EncryptKey()` function must be used to create the **ENCRYPTED_KEY** variable.
+The `EncryptKey()` function must be used to create the **ENCRYPTED_KEY** variable. The `EncryptedKey()` function should be run on a MacOS system, to ensure the version of openssl is the same as target systems.
 
 ```SH
 function EncryptKey() {
