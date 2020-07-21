@@ -115,6 +115,7 @@ Three parameters are used to create this encrypted string.
 1. JumpCloud API key
 
    - Need help finding your JumpCloud API key? See KB:[Obtaining Your API Key](https://support.jumpcloud.com/customer/en/portal/articles/2429680-jumpcloud-apis#configuration)
+   - [MTP Administrators](https://support.jumpcloud.com/support/s/article/using-the-jumpcloud-multi-tenant-portal) should use an administrator API key tied to the JumpCloud org in which they are configuring the MDM-Prestage-User-Enrollment workflow. MTP Administrators and API keys can connect to any JumpCloud Organization under which the MTP administrator has control. To configure an administrator account and API key for an individual organization, navigate to the individual JumpCloud organization from the MTP dashboard and [create a new administrator account](https://support.jumpcloud.com/support/s/article/managing-jumpcloud-administrator-accounts1-2019-08-21-10-36-47) within that organization.
 
 2. UID of **Decryption User** created in [Step 2](Step-2-Configure-JumpCloud))
 
