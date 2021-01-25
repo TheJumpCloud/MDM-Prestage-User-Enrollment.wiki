@@ -30,6 +30,10 @@ Click the project title in the left column and select the menu option Project > 
 
 ![project sign](./images/whitebox_sign.png)
 
+***Note*** M1 Macs require that packages be built to support the "arm64" host architecture. Update the package to support this architecture by changing the "hostArchitecture" field under package options like below. Unless specifically deploying to M1 systems, specify "x86_64, arm64" like the screenshot below.
+
+![hostArchitecture](./images/hostArchitectures.png)
+
 Build the project under the Build menu > Build.
 
 ![project build](./images/whitebox_build.png)
