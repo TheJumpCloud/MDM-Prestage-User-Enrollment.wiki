@@ -4,6 +4,9 @@ Open the [jumpcloud_bootstrap_template.sh file](../MDM-Prestage-User-Enrollment/
 
 Within the "General Settings" near the top of the  `jumpcloud_bootstrap_template.sh` file, find the input section for org specific variables.
 
+**Note** The jumpcloud_bootstrap_template.sh file needs to be saved with LN Ascii 10 \n new line endings vs CRLN Ascii 
+13 \r - this is a requirement of bash scripts, if editing the bootstrap file on a windows device, please be aware of this requirement and save the file with the correct line endings before building the package. 
+
 Example:
 
 ```SH
