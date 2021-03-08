@@ -1,6 +1,6 @@
 ## Editing the JumpCloud Bootstrap Template script
 
-Open the [jumpcloud_bootstrap_template.sh file](../MDM-Prestage-User-Enrollment/blob/master/jumpcloud_bootstrap_template.sh) in your code editor of choice. [Visual Studio Code](https://code.visualstudio.com/) is a popular IDE used to edit .sh files. 
+Open the [jumpcloud_bootstrap_template.sh file](https://github.com/TheJumpCloud/MDM-Prestage-User-Enrollment/blob/master/jumpcloud_bootstrap_template.sh) in your code editor of choice. [Visual Studio Code](https://code.visualstudio.com/) is a popular IDE used to edit .sh files. 
 
 Within the "General Settings" near the top of the  `jumpcloud_bootstrap_template.sh` file, find the input section for org specific variables.
 
