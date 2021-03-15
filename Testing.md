@@ -6,6 +6,14 @@ Running the MDM-Prestage-User-Enrollment workflow within a virtual machine is a 
 
 The Scripting OS X blog published a [tutorial to download MacOS .app installers](https://scriptingosx.com/2019/10/download-a-full-install-macos-app-with-softwareupdate-in-catalina/) which can be used to install MacOS on a virtual machine.
 
+## Debugging
+
+A number of steps are required for this workflow to run correctly and build the service account. If something isn't working, it's likely the case that one of the configured variables were set incorrectly or not all all. Debug logs are located in the /var/tmp/ directory for systems configured to run this workflow. 
+
+## Quitting DEPNotify
+
+Command-control-x should quit out of the fullscreen [DEPNotify](https://gitlab.com/Mactroll/DEPNotify) window should you need to exit and check the debug logs.
+
 ## Included python tests
 
 To verify that the required variables are set as expected. A test suite is included in this repository to verify the contents of the `jumpcloud_bootstrap_template.sh` and `postinstall.sh` scripts. If the the prestage user enrollment workflow is failing to start on a new system, running the tests can help identify points of failure.
