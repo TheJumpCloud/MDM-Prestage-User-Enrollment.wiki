@@ -2,9 +2,9 @@
 
 **Configure JumpCloud Settings**
 
-![Org Settings](./images/UID_GID_Mgmt.png?raw=true)
+![Org Settings](https://user-images.githubusercontent.com/54448601/220204652-0e2bdb42-cd9a-44c1-9f52-a44879712f47.png)
 
-To configure a JumpCloud tenant for zero-touch DEP integration you will first need to enable the setting for `Enable UID/GID management for users` in the JumpCloud "Settings"->"General" pane.
+To configure a JumpCloud tenant for zero-touch DEP integration you will first need to enable the setting for `Enable UID/GID management for users` in the JumpCloud "Settings"->"Security" pane.
 
 Enabling this setting is required to properly configure the **Decryption User**.
 
