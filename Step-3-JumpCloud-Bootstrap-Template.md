@@ -1,11 +1,11 @@
 ## Editing the JumpCloud Bootstrap Template script
 
-Open the [jumpcloud_bootstrap_template.sh file](https://github.com/TheJumpCloud/MDM-Prestage-User-Enrollment/blob/master/jumpcloud_bootstrap_template.sh) in your code editor of choice. [Visual Studio Code](https://code.visualstudio.com/) is a popular IDE used to edit .sh files. 
+Open the [jumpcloud_bootstrap_template.sh file](https://github.com/TheJumpCloud/MDM-Prestage-User-Enrollment/blob/master/jumpcloud_bootstrap_template.sh) in your code editor of choice. [Visual Studio Code](https://code.visualstudio.com/) is a popular IDE used to edit .sh files.
 
-Within the "General Settings" near the top of the  `jumpcloud_bootstrap_template.sh` file, find the input section for org specific variables.
+Within the "General Settings" near the top of the `jumpcloud_bootstrap_template.sh` file, find the input section for org specific variables.
 
-**Note** The jumpcloud_bootstrap_template.sh file needs to be saved with LN Ascii 10 \n new line endings vs CRLN Ascii 
-13 \r - this is a requirement of bash scripts, if editing the bootstrap file on a windows device, please be aware of this requirement and save the file with the correct line endings before building the package. 
+**Note** The jumpcloud_bootstrap_template.sh file needs to be saved with LN Ascii 10 \n new line endings vs CRLN Ascii
+13 \r - this is a requirement of bash scripts, if editing the bootstrap file on a windows device, please be aware of this requirement and save the file with the correct line endings before building the package.
 
 Example:
 
@@ -108,7 +108,7 @@ The `EncryptKey()` function must be used to create the **ENCRYPTED_KEY** variabl
 function EncryptKey() {
     # Usage: EncryptKey "API_KEY" "DECRYPT_USER_UID" "ORG_ID"
     local ENCRYPTION_KEY=${2}${3}
-    local ENCRYPTED_KEY=$(echo "${1}" | /usr/bin/openssl enc -e -base64 -A -aes-128-ctr -nopad -nosalt -k ${ENCRYPTION_KEY})
+    local ENCRYPTED_KEY=$(echo "${1}" | /usr/bin/openssl enc -e -base64 -A -aes-128-ctr -md md5 -nopad -nosalt -k ${ENCRYPTION_KEY})
     echo "Encrypted key: ${ENCRYPTED_KEY}"
 }
 ```
@@ -143,7 +143,7 @@ Example:
 function EncryptKey() {
     # Usage: EncryptKey "API_KEY" "DECRYPT_USER_UID" "ORG_ID"
     local ENCRYPTION_KEY=${2}${3}
-    local ENCRYPTED_KEY=$(echo "${1}" | /usr/bin/openssl enc -e -base64 -A -aes-128-ctr -nopad -nosalt -k ${ENCRYPTION_KEY})
+    local ENCRYPTED_KEY=$(echo "${1}" | /usr/bin/openssl enc -e -base64 -A -aes-128-ctr -md md5 -nopad -nosalt -k ${ENCRYPTION_KEY})
     echo "Encrypted key: ${ENCRYPTED_KEY}"
 }
 
@@ -160,12 +160,12 @@ The `DecryptKey()` function can be used to validate that the encryption worked c
 
 Usage: DecryptKey "ENCRYPTED_KEY" "DECRYPT_USER_UID" "ORG_ID"
 
- Example:
+Example:
 
 ```SH
 function DecryptKey() {
     # Usage: DecryptKey "ENCRYPTED_KEY" "DECRYPT_USER_UID" "ORG_ID"
-    echo "${1}" | /usr/bin/openssl enc -d -base64 -aes-128-ctr -nopad -A -nosalt -k "${2}${3}"
+    echo "${1}" | /usr/bin/openssl enc -d -base64 -aes-128-ctr -md md5 -nopad -A -nosalt -k "${2}${3}"
 }
 
 DecryptKey 43H/pQGRJ5Uut5R3wagbPSS/I2cATai4dUCnqsimkFQ6OvqnFerp9l8= 8675309 59664bf31254e1cc14e82117
@@ -197,7 +197,9 @@ Use \n for line breaks.
 
 - `DELETE_ENROLLMENT_USERS=true`
 
-A Boolean variable that by default is set to true. This variable controls if the `DECRYPT_USER` and `ENROLLMENT_USER` accounts are deleted from the system at the end of the flow. It is recommend to leave this variable set to True to ensure that these users are removed.
+A Boolean variable that by default is set to true. This variable controls if the `DECRYPT_USER` and `ENROLLMENT_USER` accounts are deleted from the system at the end of the flow. It is recommend to leave this variable set to True to ensure that these users are removed. Note, these users are removed from the device using a JumpCloud Command. During enrollment a command is created, triggered and removed after execution. For each system which undergoes enrollment a command titled: MDM Prestage User Enrollment: ${systemID} will trigger and delete the `DECRYPT_USER` and `ENROLLMENT_USER` accounts. This process is executed from a separate command rather than a the daemon to circumvent an issue with removing what the daemon thinks is the last secure token user on a device.
+
+![Post Install User Delete Command](./images/post_enroll_userDelCmd.png?raw=true)
 
 - `ENROLLMENT_USER=""`
 
